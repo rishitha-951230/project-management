@@ -1,0 +1,23 @@
+@import url("https://fonts.googleapis.com/css2?family=Outfit:wght@100..900&display=swap");
+@import "tailwindcss";
+
+* {
+    font-family: "Outfit", sans-serif;
+}
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+    button {
+        cursor: pointer;
+    }
+
+    input[type="checkbox"] {
+        appearance: auto;
+        accent-color: #2563eb;
+    }
+
+    input[type="radio"] {
+        accent-color: #2563eb;
+    }
+}

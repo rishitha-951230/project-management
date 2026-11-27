@@ -1,6 +1,6 @@
 <div align="center">
-  <h1><img src="https://project-management-gs.vercel.app/favicon.ico" width="20" height="20" alt="project-management Favicon">
-   project-management</h1>
+  <h1><img src="https://project-management-gs.vercel.app/favicon.ico" width="20" height="20" alt="Network Project Management favicon">
+   Network Project Management</h1>
   <p>Project tracking backed by Neon PostgreSQL, with Auth0 sign-in.</p>
   <p>
     <a href="https://github.com/GreatStackDev/project-management/blob/main/LICENSE.md"><img src="https://img.shields.io/github/license/GreatStackDev/project-management?style=for-the-badge" alt="License"></a>
@@ -25,7 +25,9 @@
 
 - **Project tracking:** Manage scope, proposal, implementation, and closure statuses with conditional checklist steps.
 - **Dashboard:** View project totals, pending organizations, locations, and overdue projects.
-- **Project lists:** Search project details and filter by status, location, pending organization, assignee, and overdue state.
+- **Project lists:** Search all project fields and combine status, sub-status, location, pending organization, assignee, invoicing, and overdue filters.
+- **Excel workflows:** Review and import multiple `.xlsx` or `.xls` projects, prevent duplicate project numbers, and export the currently filtered results to `.xlsx`.
+- **Project dates:** Track project start, proposal submission, and PO received dates independently.
 - **Team views:** Review assignments and find active work assigned to the signed-in member.
 - **Access control:** Restrict sign-in to the configured email allowlist and assign Admin or Member roles.
 
@@ -68,7 +70,7 @@ Open [http://localhost:3000](http://localhost:3000). Configure the same environm
 
 The application UI and routes are in the `app/` directory.
 
-New projects require a start date. Overdue tracking uses 10 days for Scope Understanding, 20 days for Proposal, and 30 days after the PO received date for WIP by HCL. Existing project dates are nullable so adding the date fields does not require deleting or rewriting project records. When applying the updated Prisma schema, review the proposed database changes and preserve existing data.
+New projects require a start date. Project Number and Proposal Submission Date are optional so existing records remain valid. Overdue tracking uses 10 days for Scope Understanding, 20 days for Proposal, and 30 days after the PO received date for WIP by HCL. When applying the updated Prisma schema, review the proposed database changes and preserve existing data.
 
 ---
 

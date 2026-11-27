@@ -23,6 +23,9 @@ export default function ProjectCard({ project }) {
             <div className="flex items-start justify-between gap-4">
                 <div className="min-w-0">
                     <h3 className="truncate font-semibold">{project.name}</h3>
+                    {project.projectNumber && (
+                        <p className="mt-1 text-xs text-zinc-500">Project Number: {project.projectNumber}</p>
+                    )}
                     <p className="mt-1 text-sm text-zinc-500">{project.location}</p>
                 </div>
                 {overdue && (
@@ -42,6 +45,7 @@ export default function ProjectCard({ project }) {
                 <p><span className="text-zinc-500">Pending with:</span> {project.pendingWith}</p>
                 <p><span className="text-zinc-500">Assignee:</span> {project.assignee}</p>
                 <p><span className="text-zinc-500">Started:</span> {formatDate(project.startDate)}</p>
+                <p><span className="text-zinc-500">Proposal submission:</span> {formatDate(project.proposalSubmissionDate)}</p>
                 {project.status === "WIP by HCL" && project.poReceivedDate && (
                     <p><span className="text-zinc-500">PO received:</span> {formatDate(project.poReceivedDate)}</p>
                 )}

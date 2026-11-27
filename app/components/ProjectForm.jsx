@@ -11,10 +11,12 @@ import {
 import { getDateOnly } from "../../lib/project-tracking";
 
 const EMPTY_FORM = {
+    projectNumber: "",
     name: "",
     location: "",
     description: "",
     startDate: "",
+    proposalSubmissionDate: "",
     status: "",
     subStatuses: [],
     pendingWith: "",
@@ -32,6 +34,7 @@ function getInitialForm(project) {
     return {
         ...project,
         startDate: getDateOnly(project.startDate) || "",
+        proposalSubmissionDate: getDateOnly(project.proposalSubmissionDate) || "",
         poReceivedDate: getDateOnly(project.poReceivedDate) || "",
         subStatuses: normalizeSubstatuses(project.subStatuses || []),
     };
@@ -53,7 +56,6 @@ export default function ProjectForm({ project, onSave, onCancel, saving }) {
             pendingWith: status === "Pending for Proposal Sign-Off"
                 ? "Sasol"
                 : current.status === "Pending for Proposal Sign-Off" ? "" : current.pendingWith,
-            invoicing: status === "Closed Complete" ? current.invoicing : null,
         }));
     }
 
@@ -75,6 +77,10 @@ export default function ProjectForm({ project, onSave, onCancel, saving }) {
             className="grid gap-5 md:grid-cols-2"
         >
             <label className="text-sm font-medium">
+                Project Number / ServiceNow Reference
+                <input className={inputClass} value={form.projectNumber || ""} onChange={(event) => update("projectNumber", event.target.value)} maxLength={100} />
+            </label>
+            <label className="text-sm font-medium">
                 Project Name
                 <input className={inputClass} value={form.name} onChange={(event) => update("name", event.target.value)} required maxLength={200} />
             </label>
@@ -89,6 +95,10 @@ export default function ProjectForm({ project, onSave, onCancel, saving }) {
             <label className="text-sm font-medium">
                 Project Start Date
                 <input type="date" className={inputClass} value={form.startDate} onChange={(event) => update("startDate", event.target.value)} required />
+            </label>
+            <label className="text-sm font-medium">
+                Proposal Submission Date
+                <input type="date" className={inputClass} value={form.proposalSubmissionDate || ""} onChange={(event) => update("proposalSubmissionDate", event.target.value)} />
             </label>
             <label className="text-sm font-medium">
                 Project Status
@@ -159,6 +169,12 @@ export default function ProjectForm({ project, onSave, onCancel, saving }) {
                         <input type="date" className={inputClass} value={form.poReceivedDate} onChange={(event) => update("poReceivedDate", event.target.value)} />
                     </label>
                 </>
+            )}
+            {form.status !== "WIP by HCL" && (
+                <label className="text-sm font-medium">
+                    PO Received Date
+                    <input type="date" className={inputClass} value={form.poReceivedDate || ""} onChange={(event) => update("poReceivedDate", event.target.value)} />
+                </label>
             )}
 
             {form.status === "Closed Complete" && (

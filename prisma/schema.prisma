@@ -55,6 +55,8 @@ model VerificationToken {
 
 model Project {
   id             String    @id @default(cuid())
+  projectNumber  String?
+  projectNumberKey String? @unique
   name           String
   location       String
   description    String    @default("")
@@ -65,6 +67,7 @@ model Project {
   remark         String    @default("")
   invoicing      Boolean?
   startDate      DateTime? @db.Date
+  proposalSubmissionDate DateTime? @db.Date
   poReceivedDate DateTime? @db.Date
   createdBy      String
   createdAt      DateTime  @default(now())

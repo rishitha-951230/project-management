@@ -14,7 +14,7 @@ export default async function LoginPage() {
     return (
         <main className="flex min-h-screen items-center justify-center bg-zinc-50 px-5 dark:bg-zinc-950">
             <section className="w-full max-w-md rounded-2xl border border-zinc-200 bg-white p-8 shadow-sm dark:border-zinc-800 dark:bg-zinc-900">
-                <p className="text-sm font-semibold text-blue-600">Project Management</p>
+                <p className="text-sm font-semibold text-blue-600">Network Project Management</p>
                 <h1 className="mt-3 text-2xl font-semibold">Sign in to continue</h1>
                 <p className="mb-7 mt-2 text-sm leading-6 text-zinc-500 dark:text-zinc-400">
                     Use an approved Auth0 account to access project tracking.

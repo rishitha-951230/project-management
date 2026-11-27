@@ -8,7 +8,7 @@ export default function AppShell({ session, children }) {
             <div className="flex min-w-0 flex-1 flex-col">
                 <header className="border-b border-zinc-200 bg-white px-5 py-3 dark:border-zinc-800 dark:bg-zinc-900 sm:px-8">
                     <div className="flex items-center justify-between gap-4">
-                        <span className="font-semibold tracking-tight md:hidden">Project Management</span>
+                        <span className="font-semibold tracking-tight md:hidden">Network Project Management</span>
                         <span className="hidden text-sm text-zinc-500 md:block">
                             {session.localBypass ? "Local development mode" : (session.user.role || "MEMBER")}
                         </span>

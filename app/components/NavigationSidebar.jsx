@@ -64,7 +64,7 @@ export default function NavigationSidebar() {
     return (
         <>
             <aside className="hidden w-64 shrink-0 flex-col border-r border-zinc-200 bg-white px-4 py-5 dark:border-zinc-800 dark:bg-zinc-900 md:flex">
-                <Link href="/" className="mb-7 px-3 text-lg font-semibold tracking-tight">Project Management</Link>
+                <Link href="/" className="mb-7 px-3 text-lg font-semibold tracking-tight">Network Project Management</Link>
                 <nav className="space-y-1">
                     {mainLinks.map((item) => (
                         <NavigationLink key={item.label} {...item} active={isActive(item.href)} />

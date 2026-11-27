@@ -2,6 +2,7 @@ import { auth } from "../../../auth";
 import { prisma } from "../../../lib/prisma";
 import { normalizeSubstatuses } from "../../../lib/project-options";
 import { toProjectData, validateProjectInput } from "../../../lib/project-data";
+import { getProjectSchemaErrorResponse } from "../../../lib/project-api-errors";
 
 export async function GET() {
     const session = await auth();
@@ -9,11 +10,17 @@ export async function GET() {
         return Response.json({ error: "Authentication required." }, { status: 401 });
     }
 
-    const projects = await prisma.project.findMany({ orderBy: { updatedAt: "desc" } });
-    return Response.json(projects.map((project) => ({
-        ...project,
-        subStatuses: normalizeSubstatuses(project.subStatuses),
-    })));
+    try {
+        const projects = await prisma.project.findMany({ orderBy: { updatedAt: "desc" } });
+        return Response.json(projects.map((project) => ({
+            ...project,
+            subStatuses: normalizeSubstatuses(project.subStatuses),
+        })));
+    } catch (cause) {
+        const response = getProjectSchemaErrorResponse(cause);
+        if (response) return response;
+        throw cause;
+    }
 }
 
 export async function POST(request) {
@@ -32,10 +39,19 @@ export async function POST(request) {
     const validationError = validateProjectInput(input);
     if (validationError) return Response.json({ error: validationError }, { status: 400 });
 
-    const project = await prisma.project.create({
-        data: toProjectData(input, session.user.id),
-    });
-    return Response.json(project, { status: 201 });
+    try {
+        const project = await prisma.project.create({
+            data: toProjectData(input, session.user.id),
+        });
+        return Response.json(project, { status: 201 });
+    } catch (cause) {
+        if (cause?.code === "P2002" && cause.meta?.target?.includes("projectNumberKey")) {
+            return Response.json({ error: "That project number is already in use." }, { status: 409 });
+        }
+        const response = getProjectSchemaErrorResponse(cause);
+        if (response) return response;
+        throw cause;
+    }
 }
 
 export async function PATCH(request) {
@@ -57,9 +73,18 @@ export async function PATCH(request) {
     const validationError = validateProjectInput(input);
     if (validationError) return Response.json({ error: validationError }, { status: 400 });
 
-    const project = await prisma.project.update({
-        where: { id: input.id },
-        data: toProjectData(input),
-    });
-    return Response.json(project);
+    try {
+        const project = await prisma.project.update({
+            where: { id: input.id },
+            data: toProjectData(input),
+        });
+        return Response.json(project);
+    } catch (cause) {
+        if (cause?.code === "P2002" && cause.meta?.target?.includes("projectNumberKey")) {
+            return Response.json({ error: "That project number is already in use." }, { status: 409 });
+        }
+        const response = getProjectSchemaErrorResponse(cause);
+        if (response) return response;
+        throw cause;
+    }
 }
